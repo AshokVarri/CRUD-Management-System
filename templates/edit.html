@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User - CRUD Management System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>✏️ EDIT USER</h1>
+        
+        <div class="form-section">
+            <form method="post" action="/update/{{ user.id }}">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        value="{{ user.name }}" 
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input 
+                        type="number" 
+                        id="age" 
+                        name="age" 
+                        value="{{ user.age }}" 
+                        min="1" 
+                        max="120" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Current Prediction:</label>
+                    <p style="padding: 10px; background: #ecf0f1; border-radius: 4px;">
+                        <strong>{{ user.prediction }}</strong>
+                    </p>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-add">💾 Update User</button>
+                    <a href="/" class="btn btn-cancel">❌ Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
